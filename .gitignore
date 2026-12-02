@@ -7,3 +7,5 @@ __pycache__/
 candidates.csv
 *.csv.tmp
 venv/
+profile.json
+*.json.tmp

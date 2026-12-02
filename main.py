@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import candidates
+import profile_tab
 from storage import write_csv
 
 # Set the page layout to wide
@@ -207,7 +208,7 @@ class JobApplicationTracker:
         for metric_col, stage_name in zip(metric_cols[1:], ["Offer", "Rejected", "Ghosted"]):
             metric_col.metric(stage_name, int(stage_counts.get(stage_name, 0)))
 
-        applications_tab, flow_tab, candidates_tab = st.tabs(["Applications", "Flow", "Candidates"])
+        applications_tab, flow_tab, candidates_tab, profile_pane = st.tabs(["Applications", "Flow", "Candidates", "Profile"])
 
         with applications_tab:
             if data.empty:
@@ -225,6 +226,9 @@ class JobApplicationTracker:
 
         with candidates_tab:
             candidates.render(lambda name, url: self.add_application(name, url, datetime.today(), "Applied"))
+
+        with profile_pane:
+            profile_tab.render()
 
 
 # Main execution

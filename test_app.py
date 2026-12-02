@@ -1,3 +1,5 @@
+import json
+
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
@@ -52,6 +54,18 @@ def test_app_works_with_missing_or_empty_candidates(tmp_path, monkeypatch):
     assert not app.exception
     (tmp_path / "candidates.csv").touch()
     assert not app.run().exception
+
+
+def test_profile_saves_edits_and_custom_questions(tmp_path, monkeypatch):
+    app = run_app(tmp_path, monkeypatch)
+    assert not app.exception and not (tmp_path / "profile.json").exists()
+    next(t for t in app.text_input if str(t.key).startswith("profile_full_name_")).input("Test Person")
+    app.text_input(key="new_question").input("Favorite color?")
+    app.text_input(key="new_answer").input("Green")
+    next(b for b in app.button if b.label == "Save profile").click().run()
+    saved = json.loads((tmp_path / "profile.json").read_text())
+    assert saved["full_name"] == "Test Person" and saved["Favorite color?"] == "Green"
+    assert app.text_input(key="new_question").value == ""
 
 
 def test_sankey_drops_loops_and_shows_unmoved_applications():
