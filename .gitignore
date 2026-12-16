@@ -4,3 +4,8 @@
 *.xml
 *.iml
 __pycache__/
+candidates.csv
+*.csv.tmp
+venv/
+profile.json
+*.json.tmp

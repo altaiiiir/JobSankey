@@ -11,6 +11,8 @@ A web application built with Streamlit for tracking job applications and visuali
 - **Add New Job Applications**: Quickly add a new job application with details like company name, application URL, date, and current stage.
 - **Track Progression**: Monitor each application's movement through stages such as "Applied," "Phone Screen," "Tech Screen," the all too familiar "Ghosted," and more.
 - **Sankey Diagram Visualization**: View a Sankey diagram that dynamically adjusts based on your application data, showing the flow between stages and highlighting the most common transitions.
+- **Candidates**: Review jobs from an optional `candidates.csv`, filter them, and mark them applied or dismiss them. Nothing applies automatically.
+- **Profile**: Save answers to common application questions, including your own, in a local `profile.json` (gitignored).
 - **Responsive Layout**: The interface is responsive, displaying job applications in rows of four and adjusting the input form for a cleaner, compact look.
 
 ## Technologies Used
@@ -39,3 +41,10 @@ A web application built with Streamlit for tracking job applications and visuali
 - Click "Add Application" to save it to the tracker.
 - Use the "Applications" tab to view each application's stage history by expanding its section.
 - Check the summary metrics (Total, Offer, Rejected, Ghosted), then open the "Flow" tab to see the Sankey diagram of applications between stages.
+- Optional: put a `candidates.csv` next to `job_applications.csv` with the columns `Company,Title,Location,Category,Posted Date,Salary,Source,URL,Fit Score,Notes,Status`. In the "Candidates" tab, "Mark applied" adds the job to your applications.
+
+## Tests
+```bash
+pip install pytest
+python -m pytest
+```
